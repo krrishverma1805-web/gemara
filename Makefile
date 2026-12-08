@@ -83,10 +83,14 @@ GENERATED_DIR := generated
 OPENAPI_YAML := $(GENERATED_DIR)/openapi.yaml
 MANIFEST_JSON := $(GENERATED_DIR)/schema-manifest.json
 
+# info.version for the generated document. The release workflow sets it to the
+# release tag; left empty, cue2openapi reads the VERSION file.
+OPENAPI_VERSION ?=
+
 genopenapi:
 	@echo "  >  Converting CUE schema to OpenAPI ..."
 	@mkdir -p $(GENERATED_DIR)
-	@cd cmd && go run . cue2openapi --schema .. --output ../$(OPENAPI_YAML) --manifest ../$(MANIFEST_JSON)
+	@cd cmd && go run . cue2openapi --schema .. --output ../$(OPENAPI_YAML) --manifest ../$(MANIFEST_JSON) $(if $(OPENAPI_VERSION),--version "$(OPENAPI_VERSION)")
 	@echo "  >  OpenAPI schema generation complete!"
 
 #
