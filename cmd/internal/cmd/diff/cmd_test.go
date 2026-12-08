@@ -157,6 +157,31 @@ func TestBreakingCheckCmdExecutionIdentical(t *testing.T) {
 	}
 }
 
+// TestBreakingCheckCmdDefaultSchema runs the command from cmd/, where the
+// Makefile runs it, without --schema. The default must reach the schema package
+// at the repository root, so an identical baseline passes.
+func TestBreakingCheckCmdDefaultSchema(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test invoking CUE generation in -short mode")
+	}
+
+	baseYaml := filepath.Join(t.TempDir(), "base.yaml")
+	if err := convertCUEToOpenAPI("../../../..", baseYaml); err != nil {
+		t.Fatalf("convertCUEToOpenAPI failed: %v", err)
+	}
+	t.Chdir("../../..")
+
+	cmd := NewBreakingCheckCmd()
+	cmd.SetArgs([]string{"--base", baseYaml})
+	t.Cleanup(func() {
+		cmd.SetArgs(nil)
+	})
+
+	if err := cmd.Execute(); err != nil {
+		t.Fatalf("breaking-check without --schema failed from cmd/: %v", err)
+	}
+}
+
 func TestBreakingCheckCmdBreakingDetected(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping integration test invoking CUE generation in -short mode")

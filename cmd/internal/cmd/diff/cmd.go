@@ -42,7 +42,7 @@ allowlist.`,
 			return nil
 		},
 	}
-	cmd.Flags().StringVar(&opts.schemaDir, "schema", "../..", "Path to the CUE package directory")
+	cmd.Flags().StringVar(&opts.schemaDir, "schema", "..", "Path to the CUE package directory")
 	cmd.Flags().StringVar(&opts.basePath, "base", "", "Path to the baseline OpenAPI file to diff against (required)")
 	cmd.Flags().StringVar(&opts.allowPath, "allow", "", "Path to an allowlist file of schema-scoped oasdiff exceptions (\"<id> <schema>\", one per line)")
 	return cmd

@@ -49,6 +49,31 @@ func TestCue2OpenAPICmdHelp(t *testing.T) {
 	}
 }
 
+// TestCue2OpenAPICmdDefaultSchema runs the command from cmd/, where the
+// Makefile and the website run it, without --schema. The default must reach the
+// schema package at the repository root.
+func TestCue2OpenAPICmdDefaultSchema(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test invoking CUE generation in -short mode")
+	}
+
+	outYaml := filepath.Join(t.TempDir(), "openapi.yaml")
+	t.Chdir("../../..")
+
+	cmd := NewCue2OpenAPICmd()
+	cmd.SetArgs([]string{"--output", outYaml})
+	t.Cleanup(func() {
+		cmd.SetArgs(nil)
+	})
+
+	if err := cmd.Execute(); err != nil {
+		t.Fatalf("cue2openapi without --schema failed from cmd/: %v", err)
+	}
+	if _, err := os.Stat(outYaml); err != nil {
+		t.Fatalf("expected %s to be written: %v", outYaml, err)
+	}
+}
+
 func TestCue2OpenAPICmdExecution(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping integration test invoking CUE generation in -short mode")

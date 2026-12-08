@@ -33,7 +33,7 @@ that can be used for API documentation and validation.`,
 		},
 	}
 
-	cmd.Flags().StringVarP(&opts.schemaDir, "schema", "s", "../..", "Path to the CUE package directory")
+	cmd.Flags().StringVarP(&opts.schemaDir, "schema", "s", "..", "Path to the CUE package directory")
 	cmd.Flags().StringVarP(&opts.outputPath, "output", "o", "openapi.yaml", "Output path for OpenAPI schema")
 	cmd.Flags().StringVarP(&opts.manifestPath, "manifest", "m", "", "Optional path to write schema→file manifest JSON")
 	cmd.Flags().StringVarP(&opts.root, "root", "r", "", "Optional root definition (#Name) whose comment sets spec description")
